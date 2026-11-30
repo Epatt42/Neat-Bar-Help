@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect to the Neat Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear wayfinding sign — read standing at a conference table on a phone
+   IDEA: a Swiss station timetable: each way to connect is a "platform" with hanging step numbers
+   PICTURE: a drawn Neat Bar under a display with three connection paths fanning to a laptop
+   COLOUR and TYPE: white, black, signal red accent, one grey; Archivo wide 800 + Archivo
+   LAYOUT: thick top rule, big numerals in a left column, one column of steps, tabs to jump */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--card:light-dark(#f6f6f6,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1000px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+.kicker{font-size:15px;color:var(--grey);margin:0 0 6px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h1 span{color:var(--red)}
+.lede{max-width:60ch;margin:0;color:var(--ink)}
+.fig{margin-top:22px;border-radius:14px;background:var(--card);padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:8px;flex-wrap:wrap}
+nav a{flex:1 1 0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.2}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+nav a.hdmi{border-color:var(--red);color:var(--red)}
+nav a.hdmi:hover,nav a.hdmi:focus-visible{background:var(--red);color:#fff}
+section{border-top:4px solid var(--ink)}
+section.red{border-top-color:var(--red)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.red .tag{background:var(--red);color:#fff}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(26px,4.6vw,34px);line-height:1.1;margin:0 0 6px}
+.need{color:var(--grey);margin:0 0 18px;font-size:16px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font-stretch:112%;font-weight:800;font-size:44px;line-height:.9;color:var(--ink)}
+.red ol.steps li::before{color:var(--red)}
+ol.steps b{display:block;font-size:18px;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--ink)}
+.ui{font-weight:700;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--ink);background:var(--card);border-radius:0 10px 10px 0;font-size:16px}
+.red .note{border-left-color:var(--red)}
+.key{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.key span{font:800 22px/1 Archivo;font-stretch:112%;width:36px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:8px}
+.trouble details{border-top:1px solid var(--line);padding:4px 0}
+.trouble summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;list-style:none}
+.trouble summary::before{content:"+";font-weight:800;width:28px;color:var(--red);font-size:22px}
+.trouble details[open] summary::before{content:"–"}
+.trouble details p{margin:0 0 12px 28px}
+footer{color:var(--grey);font-size:14px;border-top:1px solid var(--line)}
+a{color:inherit}
+@media(max-width:600px){
+ body{font-size:16px}
+ ol.steps li{grid-template-columns:44px minmax(0,1fr);gap:10px}
+ ol.steps li::before{font-size:34px}
+ nav a{font-size:14px;padding:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <p class="kicker">Meeting room guide · Zoom Rooms</p>
+  <h1>Put your screen on the <span>Neat Bar</span></h1>
+  <p class="lede">Three ways to share your laptop to the room display. Wireless is quickest if you have the Zoom app; the HDMI cable works for anyone, no app or sign-in needed.</p>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 720 300" role="img">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#111"/></linearGradient>
+        <linearGradient id="lap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#1a1a1a"/></linearGradient>
+      </defs>
+      <!-- display -->
+      <rect x="40" y="18" width="300" height="172" rx="8" fill="url(#scr)"/>
+      <rect x="52" y="30" width="276" height="148" rx="4" fill="#e4002b" opacity=".9"/>
+      <rect x="70" y="52" width="120" height="12" rx="3" fill="#fff" opacity=".9"/>
+      <rect x="70" y="74" width="190" height="8" rx="3" fill="#fff" opacity=".55"/>
+      <rect x="70" y="90" width="160" height="8" rx="3" fill="#fff" opacity=".55"/>
+      <rect x="70" y="118" width="90" height="40" rx="4" fill="#fff" opacity=".3"/>
+      <rect x="172" y="118" width="90" height="40" rx="4" fill="#fff" opacity=".3"/>
+      <!-- neat bar -->
+      <rect x="110" y="200" width="160" height="26" rx="13" fill="#1c1c1c"/>
+      <rect x="110" y="200" width="160" height="6" rx="3" fill="#4a4a4a"/>
+      <circle cx="190" cy="213" r="6" fill="#0b0b0b" stroke="#666" stroke-width="2"/>
+      <text x="190" y="252" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="15" fill="#888">Neat Bar</text>
+      <!-- laptop -->
+      <rect x="500" y="120" width="170" height="106" rx="8" fill="url(#lap)"/>
+      <rect x="510" y="130" width="150" height="86" rx="3" fill="#e4002b" opacity=".9"/>
+      <path d="M480 226h210l-14 16H494z" fill="#2c2c2c"/>
+      <path d="M480 226h210" stroke="#555" stroke-width="2"/>
+      <text x="585" y="270" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="15" fill="#888">Your laptop</text>
+      <!-- wireless waves -->
+      <g fill="none" stroke="#888" stroke-width="4" stroke-linecap="round">
+        <path d="M330 150q40-40 80 0"/><path d="M345 160q25-24 50 0"/>
+      </g>
+      <text x="370" y="128" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="14" fill="#888">Wireless</text>
+      <!-- hdmi cable -->
+      <path d="M270 216 C 360 216, 380 280, 470 262 S 520 236, 500 230" fill="none" stroke="#e4002b" stroke-width="6" stroke-linecap="round"/>
+      <rect x="455" y="252" width="26" height="16" rx="3" fill="#e4002b"/>
+      <text x="380" y="292" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="14" fill="#e4002b">HDMI cable</text>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Ways to connect"><div class="in">
+  <a href="#one-click">1 · One-click wireless</a>
+  <a href="#sharing-key">2 · Sharing key</a>
+  <a href="#hdmi" class="hdmi">3 · HDMI cable</a>
+</div></nav>
+
+<main>
+<section id="one-click" class="band">
+  <span class="tag">Option 1 · Wireless</span>
+  <h2>One-click share with the Zoom app</h2>
+  <p class="need">You need: the Zoom Workplace app on a Mac or Windows laptop, signed in.</p>
+  <ol class="steps">
+    <li><div><b>Sit near the Neat Bar</b><p>The room sends an inaudible ultrasonic signal that your Zoom app listens for. Your laptop's microphone must be on.</p></div></li>
+    <li><div><b>Open the Zoom app</b><p>Go to the <span class="ui">Home</span> tab.</p></div></li>
+    <li><div><b>Click <span class="ui">Share screen</span></b><p>Zoom detects the room and connects automatically. If the room is in a meeting, you may be asked for the meeting passcode.</p></div></li>
+    <li><div><b>Choose what to show</b><p>Pick a screen or window, then click <span class="ui">Share</span>. It appears on the room display.</p></div></li>
+  </ol>
+  <div class="note">If Zoom asks for a sharing key or meeting ID instead of connecting, use Option 2.</div>
+</section>
+
+<section id="sharing-key" class="band">
+  <span class="tag">Option 2 · Wireless</span>
+  <h2>Share with a sharing key</h2>
+  <p class="need">You need: the Zoom app, or just a web browser at share.zoom.us.</p>
+  <ol class="steps">
+    <li><div><b>Find the sharing key</b><p>On the Neat Pad touch panel, tap <span class="ui">Share content</span>. A short sharing key (and the meeting ID, if a meeting is running) shows on the pad and the room display.</p>
+      <div class="key" aria-label="Example key"><span>E</span><span>Z</span><span>N</span><span>U</span><span>L</span><span>S</span></div>
+      <p style="color:var(--grey);font-size:14px;margin-top:6px">Example only — the real key changes regularly.</p></div></li>
+    <li><div><b>Open Zoom on your laptop</b><p>In the Zoom app, click <span class="ui">Share screen</span>. No app? Go to <a href="https://share.zoom.us">share.zoom.us</a> in your browser and click <span class="ui">Enter a sharing key</span>.</p></div></li>
+    <li><div><b>Type the key</b><p>Enter the sharing key (or meeting ID) shown on the room screen, then click <span class="ui">Share</span>.</p></div></li>
+    <li><div><b>Allow and share</b><p>If your browser asks to open Zoom, allow it. Choose your screen or window and click <span class="ui">Share</span>.</p></div></li>
+  </ol>
+</section>
+
+<section id="hdmi" class="band red">
+  <span class="tag">Option 3 · Cable</span>
+  <h2>Plug in with HDMI</h2>
+  <p class="need">You need: the HDMI cable at the table. No app or sign-in. Newer Macs and many thin laptops need a USB-C to HDMI adapter.</p>
+  <ol class="steps">
+    <li><div><b>Find the HDMI cable</b><p>It runs from the Neat Bar's HDMI-in port to the table. Leave the other end of the cable plugged into the Neat Bar.</p></div></li>
+    <li><div><b>Plug it into your laptop</b><p>Use an adapter if your laptop only has USB-C or Thunderbolt ports.</p></div></li>
+    <li><div><b>Wait a few seconds</b><p>In most rooms your screen appears on the display automatically. If it doesn't, tap <span class="ui">Share content</span> (or the HDMI option) on the Neat Pad.</p></div></li>
+    <li><div><b>Set your display mode</b><p>To show the same thing on both screens, choose mirror. Windows: press <span class="ui">Win + P</span> → Duplicate. Mac: System Settings → Displays → Mirror.</p></div></li>
+    <li><div><b>Unplug to stop</b><p>Pulling the cable ends HDMI sharing. You can also tap <span class="ui">Stop sharing</span> on the Neat Pad.</p></div></li>
+  </ol>
+  <div class="note">HDMI also carries your laptop's sound, so videos play through the room speakers. It's the best choice for full-screen video or when Wi-Fi is slow.</div>
+</section>
+
+<section class="band trouble">
+  <span class="tag">Help</span>
+  <h2>Something not working?</h2>
+  <details><summary>Wireless: Zoom says it can't find the room</summary><p>Move your laptop closer to the Neat Bar, make sure the Zoom app has microphone permission, and update Zoom. Or use the sharing key (Option 2).</p></details>
+  <details><summary>The sharing key didn't work</summary><p>Keys change regularly. Tap <span class="ui">Share content</span> again on the Neat Pad and use the newest key on screen.</p></details>
+  <details><summary>HDMI: nothing on the display</summary><p>Check the cable is firmly in both ends and your adapter supports video. Tap <span class="ui">Share content</span> on the Neat Pad. On Windows press <span class="ui">Win + P</span> and pick Duplicate.</p></details>
+  <details><summary>Remote people can't see my screen</summary><p>Make sure the room has joined the meeting from the Neat Pad first, then share. Sharing before a meeting only shows on the room display.</p></details>
+  <details><summary>How do I stop sharing?</summary><p>Click <span class="ui">Stop share</span> in Zoom, unplug the HDMI cable, or tap <span class="ui">Stop sharing</span> on the Neat Pad.</p></details>
+</section>
+</main>
+
+<footer class="band">Still stuck? Contact your IT or facilities team. Steps follow Neat's and Zoom's published guidance for Neat Bar with Zoom Rooms; your room's settings may differ slightly.</footer>
+
+</body>
+</html>
