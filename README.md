@@ -7,5 +7,6 @@ A one-page guide to sharing a laptop screen to a Zoom Rooms Neat Bar — one-cli
 | File | What it is |
 |---|---|
 | `index.html` | The guide (served by GitHub Pages) |
-| `neat-bar-qr.png` | QR code linking to the live page |
+| `neat-bar-qr.png` | QR code with the three connection options |
+| `neat-bar-qr-plain.png` | QR code only |
 | `neat-bar-sign.pdf` / `.png` | Printable 5×7" table sign with the QR code |
