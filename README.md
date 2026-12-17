@@ -18,5 +18,6 @@ A one-page guide to sharing a laptop screen to a Zoom Rooms Neat Bar — one-cli
 | File | What it is |
 |---|---|
 | `no-hdmi/index.html` | The guide without the HDMI section |
-| `no-hdmi/neat-bar-qr-wireless.png` | QR code with the two wireless options |
+| `no-hdmi/neat-bar-qr-wireless.png` | UW-styled QR card with the two wireless options |
+| `no-hdmi/neat-bar-sign-wireless.pdf` / `.png` | Printable 5×7" table sign, wireless only |
 | `no-hdmi/neat-bar-qr-wireless-plain.png` | QR code only |
